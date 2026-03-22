@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense King Clone</title>
+    <link href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Phaser 3 via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="bgm-control">
+        <span>BGM 🎵 </span>
+        <button id="bgm-toggle">🔇 켜기</button>
+        <audio id="bgm-audio" loop src="https://labs.phaser.io/assets/audio/oedipus_wizball_highscore.mp3"></audio>
+    </div>
+    <div style="font-family: 'NeoDunggeunmo'; position: absolute; left: -1000px; visibility: hidden;">프리로드</div>
+    <div id="game-container"></div>
+    <script type="module" src="js/main.js"></script>
+    <script>
+        const bgmAudio = document.getElementById('bgm-audio');
+        const bgmToggle = document.getElementById('bgm-toggle');
+        bgmAudio.volume = 0.15; // 기본 볼륨 15%로 더 조용하게
+        
+        // 브라우저 정책상 사용자 상호작용 없이 자동 재생이 불가능하므로
+        // 사용자가 화면 아무 곳이나 처음 클릭할 때 브금을 켭니다.
+        const startBgm = () => {
+            if (bgmAudio.paused) {
+                bgmAudio.play().then(() => {
+                    bgmToggle.textContent = '🔊 끄기';
+                    bgmToggle.classList.add('on');
+                }).catch(err => console.log("자동재생 실패:", err));
+            }
+            // 한 번 클릭 후 이벤트 리스너 제거
+            document.removeEventListener('click', startBgm);
+        };
+        document.addEventListener('click', startBgm);
+
+        bgmToggle.addEventListener('click', (e) => {
+            e.stopPropagation(); // bgmToggle 클릭 시 startBgm과 겹치지 않게 방지
+            if (bgmAudio.paused) {
+                bgmAudio.play();
+                bgmToggle.textContent = '🔊 끄기';
+                bgmToggle.classList.add('on');
+            } else {
+                bgmAudio.pause();
+                bgmToggle.textContent = '🔇 켜기';
+                bgmToggle.classList.remove('on');
+            }
+        });
+    </script>
+</body>
+</html>
